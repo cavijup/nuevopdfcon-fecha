@@ -159,14 +159,6 @@ def main():
         st.subheader("🔤 Estilo de fuente")
         font_size = st.slider("Tamaño de fuente:", min_value=6, max_value=20, value=10)
         
-        font_align = st.selectbox(
-            "Alineación:",
-            ["Izquierda", "Centro", "Derecha"],
-            index=0
-        )
-        
-        align_map = {"Izquierda": 0, "Centro": 1, "Derecha": 2}
-        
         # Páginas a procesar
         st.subheader("📄 Páginas a procesar")
         pages_option = st.selectbox(
@@ -230,7 +222,7 @@ def main():
                         "fontsize": font_size,
                         "color": (0, 0, 0),
                         "rotate": 0,
-                        "align": align_map[font_align]
+                        "align": 0  # Siempre alineación izquierda
                     }
                 ]
                 
@@ -296,7 +288,6 @@ def main():
                             "posición_x": x_pos,
                             "posición_y": y_pos,
                             "tamaño_fuente": font_size,
-                            "alineación": font_align,
                             "páginas": pages_option,
                             "archivos_procesados": len(processed_files)
                         })
